@@ -572,6 +572,18 @@ p {
 .dot-fill { width: 0; animation-name: dot-fill; animation-timing-function: linear; animation-fill-mode: forwards; }
 @keyframes dot-fill { to { width: 100%; } }
 
+/* Wallet card: faint rings radiating from the top-right corner */
+.wallet-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle at 105% -15%, rgba(255, 255, 255, 0.075) 0 1px, transparent 1px 14px);
+  -webkit-mask: radial-gradient(85% 95% at 100% 0%, #000 30%, transparent 75%);
+  mask: radial-gradient(85% 95% at 100% 0%, #000 30%, transparent 75%);
+}
+
 /* Logo tile: white with a black mark in light, black with a white mark in dark */
 .logo-tile { background: #ffffff; color: #0b0d12; box-shadow: inset 0 0 0 1px var(--line); }
 [data-theme="dark"] .logo-tile { background: #000000; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
@@ -626,6 +638,9 @@ p {
 }
 .ticket-stub { background: #ffffff; color: #0b0d12; }
 [data-theme="dark"] .ticket-shadow { filter: drop-shadow(0 14px 24px rgba(53, 87, 255, 0.25)); }
+
+/* Borderless "document" fields on the Sell page: the caret is enough focus */
+.doc-input:focus-visible { outline: none; }
 
 /* Bottom bar */
 .tabbar {
