@@ -1,0 +1,670 @@
+/* Plugsy design system v1. Every colour and font goes through a token below. */
+@import "tailwindcss";
+@import "./fonts.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Tokens ---------- */
+:root {
+  --font-montserrat: "Montserrat", "Montserrat Fallback";
+  --font-wide: "Archivo", "Montserrat", "Montserrat Fallback";
+  --font-poppins: "Poppins", "Poppins Fallback";
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --raised: #eef4ff;
+  --ink: #060d2b;
+  --ink-2: #5b6478;
+  --line: #e4e7ee;
+  --line-strong: #d3d8e3;
+  --primary: #0a5cff;
+  --primary-hover: #0049d6;
+  --on-primary: #ffffff;
+  --link: #0a5cff;
+  --tint: #9cc0ff;
+  --money: #0b7a55;
+  --money-soft: #e3f6ee;
+  --sale: #c2410c;
+  --sale-soft: #fff1e8;
+  --band: #eef3ff;
+  --band-raised: #ffffff;
+  --band-ink: #060d2b;
+  --band-ink-2: #5b6478;
+  --band-line: rgba(6, 13, 43, 0.09);
+  --band-accent: #0a5cff;
+  --band-money: #0b7a55;
+  --glow: rgba(10, 92, 255, 0.28);
+  --shadow-color: 222 60% 12%;
+  --shadow: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 12px 32px -12px hsl(var(--shadow-color) / 0.18);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 24px 48px -16px hsl(var(--shadow-color) / 0.26);
+  --header-bg: rgba(247, 248, 251, 0.72);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  color-scheme: light;
+}
+
+/* Dark: pure black, white text, a touch of blue. Layers are near-black, never grey-blue. */
+[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #0b0b0c;
+  --raised: #151517;
+  --ink: #ffffff;
+  --ink-2: #a1a1aa;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --primary: #3a6bff;
+  --primary-hover: #5580ff;
+  --on-primary: #ffffff;
+  --link: #85a6ff;
+  --tint: #2c4ab8;
+  --money: #3ddc97;
+  --money-soft: rgba(61, 220, 151, 0.12);
+  --sale: #fdba74;
+  --sale-soft: rgba(253, 186, 116, 0.1);
+  --band: #000000;
+  --band-raised: #0b0b0c;
+  --band-ink: #ffffff;
+  --band-ink-2: #a1a1aa;
+  --band-line: rgba(255, 255, 255, 0.08);
+  --band-accent: #85a6ff;
+  --band-money: #3ddc97;
+  --glow: rgba(58, 107, 255, 0.45);
+  --rim: rgba(255, 255, 255, 0.07);
+  --shadow-color: 0 0% 0%;
+  --shadow: 0 1px 2px hsl(var(--shadow-color) / 0.6), 0 16px 40px -14px hsl(var(--shadow-color) / 0.9);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.6), 0 28px 56px -18px hsl(var(--shadow-color) / 1);
+  --header-bg: rgba(0, 0, 0, 0.72);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-tint: var(--tint);
+  --color-money: var(--money);
+  --color-money-soft: var(--money-soft);
+  --color-sale: var(--sale);
+  --color-sale-soft: var(--sale-soft);
+  --color-band: var(--band);
+  --color-band-raised: var(--band-raised);
+  --color-band-ink: var(--band-ink);
+  --color-band-ink-2: var(--band-ink-2);
+  --color-band-line: var(--band-line);
+  --color-band-accent: var(--band-accent);
+  --color-band-money: var(--band-money);
+  --font-display: var(--font-wide), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --radius-field: 12px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--shadow-lift);
+  --ease-out: var(--ease-out);
+}
+
+/* Metric-matched fallbacks so text doesn't jump when the web fonts arrive */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial");
+  size-adjust: 113%;
+  ascent-override: 85%;
+  descent-override: 22%;
+}
+
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial");
+  size-adjust: 112%;
+  ascent-override: 94%;
+  descent-override: 31%;
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap-style: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p {
+  text-wrap-style: pretty;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 6px;
+  transition: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Component classes live in a layer so Tailwind utilities (hidden, sm:flex, bg-*) always win */
+@layer components {
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 40px);
+}
+
+.section {
+  padding-block: clamp(72px, 11vw, 144px);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.97rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 8px 24px -10px var(--glow);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 12px 30px -10px var(--glow);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn-soft {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.btn-soft:hover {
+  background: color-mix(in oklab, var(--raised) 80%, var(--primary) 20%);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0 1rem;
+  font-size: 0.9rem;
+}
+
+.btn[aria-disabled="true"],
+.btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Text link with a drawn underline */
+.link {
+  color: var(--link);
+  font-weight: 500;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s var(--ease-out);
+  padding-bottom: 2px;
+}
+
+.link:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- Surfaces ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.lift {
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  box-shadow: 0 6px 20px -8px var(--glow);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 1rem;
+  border-radius: var(--radius-field);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.field::placeholder {
+  color: var(--ink-2);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--link);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--link) 22%, transparent);
+}
+
+/* Brand mesh glow (used behind the hero stage and creator banners) */
+.mesh {
+  background:
+    radial-gradient(60% 60% at 20% 30%, color-mix(in oklab, var(--primary) 55%, transparent), transparent 70%),
+    radial-gradient(50% 55% at 80% 20%, color-mix(in oklab, var(--tint) 70%, transparent), transparent 70%),
+    radial-gradient(60% 60% at 60% 90%, color-mix(in oklab, var(--primary) 35%, var(--band) 30%), transparent 70%),
+    var(--raised);
+  background-size: 160% 160%;
+  animation: mesh-drift 5s var(--ease-out) both;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+}
+
+/* ---------- Dark mode details ---------- */
+.glow-text {
+  color: var(--link);
+}
+
+[data-theme="dark"] .glow-text {
+  color: var(--primary-hover);
+}
+
+
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .band-lit .bg-band-raised,
+[data-theme="dark"] .hero-stage .bg-surface {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: inset 0 1px 0 var(--rim), var(--shadow);
+}
+
+[data-theme="dark"] .band-lit .bg-band-raised {
+  background: var(--band-raised);
+}
+
+/* Rough glass: frosted, grainy, lit edge, a faint blue tint caught inside. Dark mode's "primary". */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(58, 107, 255, 0.38), transparent 55%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 60%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 30px -12px rgba(58, 107, 255, 0.45);
+  color: #fff;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .btn-primary {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(58, 107, 255, 0.45), transparent 60%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05) 60%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 30px -12px rgba(58, 107, 255, 0.5);
+}
+
+[data-theme="dark"] .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(58, 107, 255, 0.6), transparent 60%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.07) 60%);
+}
+
+/* Phones and tablets (the app): tighter, subtle corners everywhere */
+@media (max-width: 1023px) {
+  /* Light mode on phones: a calmer, deeper brand blue and soft neutral tints so blue sits in the white instead of shouting */
+  :root:not([data-theme="dark"]) {
+    --bg: #f1f2f4;
+    --raised: #f1f2f5;
+    --primary: #2c5be0;
+    --primary-hover: #244fc8;
+    --link: #2c5be0;
+    --glow: rgba(44, 91, 224, 0.16);
+    --line: rgba(15, 23, 42, 0.07);
+  }
+  :root {
+    --radius-card: 14px;
+    --radius-panel: 16px;
+    --radius-field: 12px;
+  }
+}
+
+/* App screen titles: plain Poppins, not the wide display face */
+.app-title {
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+}
+
+/* App surfaces (phones): borderless white cards on soft grey; a hairline only in dark */
+.app-card {
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+[data-theme="dark"] .app-card {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* In dark mode, solid-blue fills become glass too */
+[data-theme="dark"] .bg-primary:not(.btn) {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(58, 107, 255, 0.5), transparent 60%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] .chip:not([aria-pressed="true"]) {
+  background: var(--surface);
+}
+
+[data-theme="dark"] .field {
+  background: var(--raised);
+  border-color: var(--line);
+}
+
+/* Light beams: vertical streaks fading down from a glow, for focal panels */
+.beams {
+  position: relative;
+  isolation: isolate;
+}
+
+.beams::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(55% 70% at 50% 0%, rgba(58, 107, 255, 0.5), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(150, 180, 255, 0.16) 18px 19px, transparent 19px 31px, rgba(150, 180, 255, 0.08) 31px 33px, transparent 33px 52px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+[data-theme="dark"] .beams::before {
+  opacity: 1;
+}
+
+/* The hero stage ground in dark: a graphite panel with beams from the top */
+[data-theme="dark"] .mesh {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(58, 107, 255, 0.3), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(150, 180, 255, 0.09) 22px 23px, transparent 23px 40px),
+    linear-gradient(180deg, #0d0d0f, #050506);
+  background-size: 100% 100%;
+  box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--line);
+}
+
+[data-theme="dark"] .band-lit {
+  background: var(--band);
+  border-top: 1px solid var(--line);
+}
+
+/* Phones: calmer type so pages read like the desktop, just smaller */
+@media (max-width: 639px) {
+  .text-lg {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes mesh-drift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-travel {
+  0% { stroke-dashoffset: 260; opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: -40; opacity: 0; }
+}
+
+@keyframes plug-in {
+  0% { transform: translate(-46px, 30px); }
+  70% { transform: translate(2px, -1px); }
+  100% { transform: none; }
+}
+
+@keyframes spark {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.enter {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.enter-pop {
+  animation: pop 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.float {
+  animation: float-y 6s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.photo-zoom {
+  overflow: hidden;
+}
+
+.photo-zoom > * {
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lift:hover .photo-zoom > * {
+    transform: scale(1.03);
+  }
+}
+
+/* Hide scrollbar on horizontal chip rails but keep them scrollable */
+.rail {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
