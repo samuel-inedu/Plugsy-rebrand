@@ -4,14 +4,13 @@ import { ChatCircleDots, House, PlusCircle, Storefront, User } from "@phosphor-i
 import Link from "next/link";
 import { Fragment } from "react";
 import { usePathname } from "next/navigation";
-import { LIVE } from "@/lib/api";
 import { cleanPath } from "@/lib/path";
 
 const TABS = [
   { href: "/", label: "Home", icon: House, match: (p: string) => p === "/" },
   { href: "/marketplace", label: "Market", icon: Storefront, match: (p: string) => p === "/marketplace" },
-  // Chat is also where people reach customer support
-  { href: LIVE.support, label: "Chat", icon: ChatCircleDots, match: () => false },
+  // Chat: messages, updates and customer support
+  { href: "/chat", label: "Chat", icon: ChatCircleDots, match: (p: string) => p === "/chat" },
   { href: "/signin", label: "Profile", icon: User, match: () => false },
 ];
 

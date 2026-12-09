@@ -831,6 +831,16 @@ p {
   display: none;
 }
 
+/* Updates viewer: the bar fills while a slide shows */
+@keyframes story-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.story-fill {
+  transform-origin: left;
+  animation: story-fill 5s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -840,5 +850,12 @@ p {
     animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Keep the updates timer working when motion is reduced: it's a clock, not an effect */
+@media (prefers-reduced-motion: reduce) {
+  .story-fill {
+    animation-duration: 5s !important;
   }
 }
