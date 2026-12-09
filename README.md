@@ -15,4 +15,6 @@ Then open http://localhost:3000.
 
 ## Live preview
 
-Import this repo into Vercel (or Netlify). It is a standard Next.js app, so the defaults work: no settings or environment variables needed.
+GitHub Pages: https://samuel-inedu.github.io/Plugsy-rebrand/
+
+Every push to `main` rebuilds it with `.github/workflows/pages.yml` (a static export under `/Plugsy-rebrand`). Pages must be set to "GitHub Actions" under Settings → Pages.
