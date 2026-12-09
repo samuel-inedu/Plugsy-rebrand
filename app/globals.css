@@ -159,13 +159,13 @@ h4,
   font-stretch: 125%;
   letter-spacing: -0.02em;
   line-height: 1.08;
-  text-wrap-style: balance;
+  text-wrap: balance;
   overflow-wrap: break-word;
   min-width: 0;
 }
 
 p {
-  text-wrap-style: pretty;
+  text-wrap: pretty;
 }
 
 ::selection {
@@ -464,8 +464,8 @@ p {
 @media (max-width: 1023px) {
   /* Light mode on phones: a calmer, deeper brand blue and soft neutral tints so blue sits in the white instead of shouting */
   :root:not([data-theme="dark"]) {
-    --bg: #f1f2f4;
-    --raised: #f1f2f5;
+    --bg: #f6f7f9;
+    --raised: #eff2f8;
     --primary: #2c5be0;
     --primary-hover: #244fc8;
     --link: #2c5be0;
@@ -479,21 +479,9 @@ p {
   }
 }
 
-/* App screen titles: plain Poppins, not the wide display face */
-.app-title {
-  font-family: var(--font-sans);
-  font-stretch: 100%;
-  letter-spacing: -0.01em;
-}
-
-/* App surfaces (phones): borderless white cards on soft grey; a hairline only in dark */
-.app-card {
-  background: var(--surface);
-  border-radius: 14px;
-}
-
-[data-theme="dark"] .app-card {
-  box-shadow: inset 0 0 0 1px var(--line);
+/* The tab bar's centre action: a glowing button (blue in light, glass in dark) */
+.glass-cta {
+  box-shadow: 0 0 0 5px var(--bg), 0 10px 28px -6px var(--glow), 0 0 40px -4px var(--glow);
 }
 
 /* In dark mode, solid-blue fills become glass too */

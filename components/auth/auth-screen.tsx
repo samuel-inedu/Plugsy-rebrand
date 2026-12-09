@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { LIVE } from "@/lib/api";
-import { saveDemoUser } from "@/lib/demo-user";
 import { photoSrc } from "@/lib/photos";
 import { Logo } from "../logo";
 import { LogoMark } from "../logo-mark";
@@ -95,11 +94,7 @@ function AuthForm({ mode, embedded = false }: { mode: Mode; embedded?: boolean }
     if (values.password.length < 8) next.password = "Use at least 8 characters";
     if (signup && !values.agree) next.agree = "Please accept the terms to continue";
     setErrors(next);
-    if (Object.keys(next).length === 0) {
-      const fromEmail = values.email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-      saveDemoUser(signup ? `${values.first} ${values.last}` : fromEmail);
-      setDone(true);
-    }
+    if (Object.keys(next).length === 0) setDone(true);
     else document.getElementById(`${id}-${Object.keys(next)[0]}`)?.focus();
   };
 
@@ -112,9 +107,9 @@ function AuthForm({ mode, embedded = false }: { mode: Mode; embedded?: boolean }
         <a href={signup ? LIVE.register : LIVE.login} className="btn btn-primary mt-6 w-full">
           Continue on plugsy.ng
         </a>
-        <Link href="/" className="mt-3 inline-flex min-h-11 items-center text-sm text-ink-2 hover:text-ink">
-          Go to my Plugsy home
-        </Link>
+        <button type="button" onClick={() => setDone(false)} className="mt-3 min-h-11 text-sm text-ink-2 hover:text-ink">
+          Go back
+        </button>
       </div>
     );
 

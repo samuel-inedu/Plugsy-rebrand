@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { MobileMarket } from "@/components/app/mobile-market";
 import { MarketplaceBrowser } from "@/components/marketplace/browser";
 import { listProducts } from "@/lib/api";
 
@@ -12,21 +11,14 @@ export const metadata: Metadata = {
 export default function MarketplacePage() {
   const products = listProducts();
   return (
-    <>
-      <div className="lg:hidden">
-        <Suspense>
-          <MobileMarket products={products} />
-        </Suspense>
+    <div className="pb-32 pt-[max(18px,env(safe-area-inset-top))] lg:pb-24 lg:pt-36">
+      <div className="wrap">
+        <h1 className="max-w-3xl text-[1.35rem] font-extrabold text-ink lg:text-[clamp(2.4rem,5.6vw,4.4rem)]">Digital products from Plugsy creators</h1>
+        <p className="mt-1.5 max-w-xl text-[0.85rem] text-ink-2 lg:mt-5 lg:text-lg">Clear prices, protected checkout and instant delivery to your library.</p>
       </div>
-      <div className="hidden pb-24 pt-36 lg:block">
-        <div className="wrap">
-          <h1 className="max-w-3xl text-[clamp(2.4rem,5.6vw,4.4rem)] font-extrabold text-ink">Digital products from Plugsy creators</h1>
-          <p className="mt-5 max-w-xl text-lg text-ink-2">Clear prices, protected checkout and instant delivery to your library.</p>
-        </div>
-        <Suspense>
-          <MarketplaceBrowser products={products} />
-        </Suspense>
-      </div>
-    </>
+      <Suspense>
+        <MarketplaceBrowser products={products} />
+      </Suspense>
+    </div>
   );
 }
