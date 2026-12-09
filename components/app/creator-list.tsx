@@ -39,7 +39,7 @@ export function CreatorList() {
         ))}
       </div>
 
-      <ul className="mt-3 space-y-2.5 px-[22px]">
+      <ul className="mt-3 space-y-2.5 px-[22px] lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
         {rows.map((c, i) => {
           const on = saved.includes(c.id);
           return (

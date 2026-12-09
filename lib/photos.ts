@@ -30,6 +30,12 @@ export const PHOTO = {
   headphones: "photo-1647712452980-64c0d5bf5dbc",
   group: "photo-1655720357872-ce227e4164ba",
   typingHands: "photo-1705579608433-25fba5aa1fdf",
+  // sign-in screen, one per hour
+  authDesk: "photo-1765648763848-665267cf9929",
+  authLaptop: "photo-1612299273045-362a39972259",
+  authFilming: "photo-1695866648623-2b5ff0430414",
+  authPhone: "photo-1758611972971-1c8b9c6d7822",
+  authCelebrate: "photo-1680879275304-bbe20f7e28fb",
   // places
   phoneSmile: "photo-1662988836971-aefba0a7907a",
   lekkiBridge: "photo-1719314073622-9399d167725b",

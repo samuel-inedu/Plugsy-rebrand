@@ -143,21 +143,31 @@ export function ChatApp() {
   const unreadCount = threads.filter((t) => !t.request && t.unread > 0).length;
 
   return (
-    <div className="mx-auto max-w-[600px] pb-28 pt-[max(18px,env(safe-area-inset-top))] lg:pb-24 lg:pt-32">
+    <div className="mx-auto max-w-[600px] pb-28 pt-[max(18px,env(safe-area-inset-top))] lg:my-6 lg:grid lg:h-[calc(100dvh-64px-48px)] lg:max-w-none lg:grid-cols-[400px_minmax(0,1fr)] lg:overflow-hidden lg:rounded-[28px] lg:bg-surface lg:p-0 lg:ring-1 lg:ring-line">
+      {/* Desktop: the list on the left, the open conversation on the right */}
+      <div className="no-scrollbar lg:overflow-y-auto lg:border-r lg:border-line lg:bg-bg lg:pb-4 lg:pt-6">
       {/* Header */}
       <header className="rise flex items-center justify-between gap-3 px-[22px]">
         <div className="flex min-w-0 items-center gap-3">
-          <Link href="/" aria-label="Plugsy home" className="logo-tile grid size-10 shrink-0 place-items-center rounded-[12px]">
+          <Link href="/" aria-label="Plugsy home" className="logo-tile grid size-10 shrink-0 place-items-center rounded-[12px] lg:hidden">
             <LogoMark className="h-[15px]" />
           </Link>
           <div className="min-w-0 leading-tight">
             <h1 className="sr-only">Chat</h1>
-            <p className="text-[0.74rem] font-semibold text-ink">Chats</p>
-            <p className="truncate text-[0.58rem] text-ink-2">Messages, updates and support</p>
+            <p className="text-[0.74rem] font-semibold text-ink lg:text-[1.35rem] lg:tracking-[-0.02em]">Chats</p>
+            <p className="truncate text-[0.58rem] text-ink-2 lg:text-[0.74rem]">Messages, updates and support</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <ThemeToggle className="!size-10 bg-surface !text-ink ring-1 ring-line" />
+          <button
+            type="button"
+            onClick={() => (setCompose(true), pushLayer())}
+            aria-label="New message"
+            className="hidden size-10 place-items-center rounded-full bg-deep text-white lg:grid"
+          >
+            <NewMessageIcon />
+          </button>
+          <ThemeToggle className="!size-10 bg-surface !text-ink ring-1 ring-line lg:!hidden" />
           <button
             type="button"
             onClick={() => openThread("support")}
@@ -178,7 +188,7 @@ export function ChatApp() {
           type="search"
           aria-label="Search messages"
           placeholder="Search messages"
-          className="h-full min-w-0 flex-1 bg-transparent text-[0.74rem] text-ink outline-none placeholder:text-ink-2 doc-input"
+          className="h-full min-w-0 flex-1 bg-transparent text-[0.74rem] text-ink outline-none placeholder:text-ink-2 doc-input lg:text-[0.84rem]"
         />
         {q ? (
           <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="text-ink-2">
@@ -190,8 +200,8 @@ export function ChatApp() {
       {/* Updates */}
       <section aria-label="Updates" className="rise mt-5" style={{ "--d": 2 } as React.CSSProperties}>
         <div className="flex items-baseline justify-between px-[22px]">
-          <h2 className="app-title text-[0.86rem] font-semibold text-ink">Updates</h2>
-          <span className="text-[0.56rem] text-ink-2">From creators you follow</span>
+          <h2 className="app-title text-[0.86rem] font-semibold text-ink lg:text-[0.95rem]">Updates</h2>
+          <span className="text-[0.56rem] text-ink-2 lg:text-[0.68rem]">From creators you follow</span>
         </div>
         <input ref={updateInput} type="file" accept="image/*" className="sr-only" onChange={(e) => (addMyUpdate(e.target.files), (e.target.value = ""))} />
         <ul className="no-scrollbar mt-2 flex gap-3.5 overflow-x-auto px-[22px] pb-1.5 pt-1.5">
@@ -264,7 +274,7 @@ export function ChatApp() {
             role="tab"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`relative flex flex-1 items-center justify-center gap-1.5 py-3 text-[0.72rem] transition-colors ${tab === k ? "font-semibold text-ink" : "font-medium text-ink-2"}`}
+            className={`relative flex flex-1 items-center justify-center gap-1.5 py-3 text-[0.72rem] transition-colors lg:text-[0.82rem] ${tab === k ? "font-semibold text-ink" : "font-medium text-ink-2"}`}
           >
             {name}
             {n ? <span className="grid h-4 min-w-4 place-items-center rounded-full bg-deep px-1 text-[0.5rem] font-bold text-white tabular">{n}</span> : null}
@@ -280,10 +290,15 @@ export function ChatApp() {
           const bold = t.unread > 0;
           return (
             <li key={t.id}>
-              <button type="button" onClick={() => openThread(t.id)} className="flex w-full items-start gap-3 px-[22px] py-3.5 text-left transition-colors active:bg-raised">
+              <button
+                type="button"
+                onClick={() => openThread(t.id)}
+                aria-current={open === t.id ? "true" : undefined}
+                className={`flex w-full items-start gap-3 px-[22px] py-3.5 text-left transition-colors active:bg-raised lg:hover:bg-raised ${open === t.id ? "lg:bg-raised lg:shadow-[inset_3px_0_0_var(--deep)]" : ""}`}
+              >
                 <Avatar who={t.who} size={48} />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1 text-[0.74rem] leading-tight">
+                  <span className="flex items-center gap-1 text-[0.74rem] leading-tight lg:text-[0.84rem]">
                     <span className="truncate font-semibold text-ink">{t.who.name}</span>
                     {t.who.verified ? <Verified size={14} /> : null}
                     <span className="truncate text-ink-2">@{t.who.handle}</span>
@@ -291,7 +306,7 @@ export function ChatApp() {
                     {t.pinned ? <PushPin size={12} weight="fill" className="ml-auto shrink-0 text-ink-2" aria-label="Pinned" /> : null}
                   </span>
                   <span className="mt-1 flex items-center gap-2">
-                    <span className={`line-clamp-1 flex-1 text-[0.7rem] leading-snug ${bold ? "font-medium text-ink" : "text-ink-2"}`}>
+                    <span className={`line-clamp-1 flex-1 text-[0.7rem] leading-snug lg:text-[0.8rem] ${bold ? "font-medium text-ink" : "text-ink-2"}`}>
                       {typing === t.id ? <span className="text-deep">typing…</span> : preview(last) || "Start the conversation"}
                     </span>
                     {bold ? (
@@ -316,12 +331,33 @@ export function ChatApp() {
         </div>
       ) : null}
 
+      </div>
+
+      {/* Desktop, nothing open yet */}
+      {current ? null : (
+        <div className="hidden flex-col items-center justify-center px-10 text-center lg:flex">
+          <span className="grid size-16 place-items-center rounded-[20px] bg-raised text-ink">
+            <NewMessageIcon size={28} />
+          </span>
+          <p className="mt-5 text-[1.35rem] font-semibold tracking-[-0.02em] text-ink">Select a message</p>
+          <p className="mt-2 max-w-[340px] text-[0.86rem] leading-relaxed text-ink-2">Pick a chat from the list, reply to an update, or start a new conversation with a creator.</p>
+          <div className="mt-6 flex gap-2.5">
+            <button type="button" onClick={() => (setCompose(true), pushLayer())} className="h-11 rounded-full bg-deep px-6 text-[0.84rem] font-medium text-white">
+              New message
+            </button>
+            <button type="button" onClick={() => openThread("support")} className="h-11 rounded-full bg-bg px-6 text-[0.84rem] text-ink ring-1 ring-line">
+              Contact support
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* New message */}
       <button
         type="button"
         onClick={() => (setCompose(true), pushLayer())}
         aria-label="New message"
-        className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] right-5 z-40 grid size-12 place-items-center rounded-full bg-deep text-white shadow-[0_12px_30px_-8px_rgba(31,63,208,0.6)] transition-transform active:scale-90 lg:bottom-10 lg:right-10"
+        className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] right-5 z-40 grid size-12 place-items-center rounded-full bg-deep text-white shadow-[0_12px_30px_-8px_rgba(31,63,208,0.6)] transition-transform active:scale-90 lg:hidden"
       >
         <NewMessageIcon />
       </button>
@@ -366,8 +402,8 @@ function ComposeSheet({ people, onPick, onClose }: { people: Person[]; onPick: (
   const [q, setQ] = useState("");
   const shown = people.filter((p) => `${p.name} ${p.handle}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label="New message">
-      <div className="mx-auto flex w-full max-w-[600px] flex-1 flex-col pt-[max(14px,env(safe-area-inset-top))]">
+    <div className="fixed inset-0 z-[60] flex flex-col bg-bg lg:grid lg:place-items-center lg:bg-black/40 lg:backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="New message">
+      <div className="mx-auto flex w-full max-w-[600px] flex-1 flex-col bg-bg pt-[max(14px,env(safe-area-inset-top))] lg:h-[76vh] lg:max-w-[520px] lg:flex-none lg:overflow-hidden lg:rounded-[24px] lg:pt-4 lg:ring-1 lg:ring-line">
         <div className="flex items-center gap-3 px-[22px]">
           <button type="button" onClick={onClose} aria-label="Close" className="grid size-10 place-items-center rounded-full bg-surface text-ink ring-1 ring-line">
             <X size={16} aria-hidden="true" />
@@ -408,9 +444,9 @@ function ComposeSheet({ people, onPick, onClose }: { people: Person[]; onPick: (
 }
 
 /** Envelope with a plus: the familiar "new message" mark */
-function NewMessageIcon() {
+function NewMessageIcon({ size = 20 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M13 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6" />
       <path d="m3.6 7.6 8.4 5.9 3.6-2.5" />
       <path d="M19 2v6M16 5h6" />

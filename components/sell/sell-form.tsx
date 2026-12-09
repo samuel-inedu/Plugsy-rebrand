@@ -133,12 +133,36 @@ export function SellForm() {
   const amount = Number(price) || 0;
   const { total } = priceBreakdown(amount);
 
+  const typeSwitch = (
+    <div className="grid grid-cols-2 rounded-full bg-raised p-1 ring-1 ring-line" role="radiogroup" aria-label="Listing type">
+      {(
+        [
+          ["product", "Digital product"],
+          ["service", "Service"],
+        ] as const
+      ).map(([k, name]) => (
+        <button
+          key={k}
+          type="button"
+          role="radio"
+          aria-checked={kind === k}
+          onClick={() => setKind(k)}
+          className={`h-9 rounded-full text-[0.7rem] font-semibold lg:h-10 lg:text-[0.8rem] transition-[background,color,box-shadow] duration-300 ${
+            kind === k ? "bg-surface text-ink shadow-[0_2px_10px_-4px_rgba(6,13,43,0.3)]" : "text-ink-2"
+          }`}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="mx-auto max-w-[560px] pb-36 pt-[max(14px,env(safe-area-inset-top))] lg:pb-24 lg:pt-32">
+    <div className="mx-auto max-w-[560px] pb-36 pt-[max(14px,env(safe-area-inset-top))] lg:max-w-none lg:pb-16 lg:pt-8">
       <h1 className="sr-only">Sell on Plugsy</h1>
 
       {/* Top bar */}
-      <header className="flex items-center justify-between px-[22px]">
+      <header className="flex items-center justify-between px-[22px] lg:hidden">
         <Link href="/" aria-label="Back" className="grid size-10 place-items-center rounded-full bg-surface text-ink ring-1 ring-line">
           <ArrowLeft size={17} aria-hidden="true" />
         </Link>
@@ -146,42 +170,41 @@ export function SellForm() {
         <Ring value={ready} max={4} />
       </header>
 
-      {/* Product or service */}
-      <div className="mx-[22px] mt-5 grid grid-cols-2 rounded-full bg-raised p-1 ring-1 ring-line" role="radiogroup" aria-label="Listing type">
-        {(
-          [
-            ["product", "Digital product"],
-            ["service", "Service"],
-          ] as const
-        ).map(([k, name]) => (
-          <button
-            key={k}
-            type="button"
-            role="radio"
-            aria-checked={kind === k}
-            onClick={() => setKind(k)}
-            className={`h-9 rounded-full text-[0.7rem] font-semibold transition-[background,color,box-shadow] duration-300 ${
-              kind === k ? "bg-surface text-ink shadow-[0_2px_10px_-4px_rgba(6,13,43,0.3)]" : "text-ink-2"
-            }`}
-          >
-            {name}
+      <div className="mx-[22px] mt-5 lg:hidden">{typeSwitch}</div>
+
+      {/* Desktop header: title, type and actions in one row */}
+      <header className="hidden items-center justify-between gap-6 lg:flex">
+        <div>
+          <p className="text-[1.6rem] font-semibold tracking-[-0.025em] text-ink">New listing</p>
+          <p className="mt-1 text-[0.86rem] text-ink-2">Add photos, a name and a price. Buyers see it in the market once it&apos;s live.</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="w-[300px]">{typeSwitch}</div>
+          <Ring value={ready} max={4} />
+          <button type="button" onClick={saveDraft} className="h-11 rounded-full bg-surface px-5 text-[0.84rem] font-medium text-ink ring-1 ring-line active:scale-[0.98]">
+            Save draft
           </button>
-        ))}
-      </div>
+          <button type="button" onClick={publish} className="h-11 rounded-full bg-deep px-7 text-[0.84rem] font-medium text-white shadow-[0_12px_24px_-12px_rgba(31,63,208,0.8)] active:scale-[0.98]">
+            Publish
+          </button>
+        </div>
+      </header>
 
       {errors.length ? (
-        <div role="alert" className="rise mx-[22px] mt-4 rounded-[16px] bg-[#fdecec] px-4 py-3 text-[0.64rem] text-[#a31919] dark:bg-[#2a1214] dark:text-[#ff9b9b]">
+        <div role="alert" className="rise mx-[22px] mt-4 rounded-[16px] lg:mx-0 lg:mt-6 lg:text-[0.8rem] bg-[#fdecec] px-4 py-3 text-[0.64rem] text-[#a31919] dark:bg-[#2a1214] dark:text-[#ff9b9b]">
           <p className="font-semibold">Almost there. Add these to publish:</p>
           <p className="mt-0.5">{errors.join(" · ")}</p>
         </div>
       ) : null}
 
+      <div className="lg:mt-8 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-12">
+      <div className="lg:sticky lg:top-24">
       {/* Photos: cover big on the left, four optional extras on the right */}
-      <section aria-label="Photos" className="mt-5 px-[22px]">
+      <section aria-label="Photos" className="mt-5 px-[22px] lg:mt-0 lg:px-0">
         <input ref={coverInput} type="file" accept="image/*" className="sr-only" onChange={(e) => (pickCover(e.target.files), (e.target.value = ""))} />
         <input ref={extraInput} type="file" accept="image/*" multiple className="sr-only" onChange={(e) => (pickExtras(e.target.files), (e.target.value = ""))} />
 
-        <div className="grid grid-cols-4 grid-rows-2 gap-2">
+        <div className="grid grid-cols-4 grid-rows-2 gap-2 lg:gap-3">
           <button
             type="button"
             onClick={() => coverInput.current?.click()}
@@ -207,8 +230,8 @@ export function SellForm() {
                   <Camera size={17} weight="fill" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-[0.82rem] font-semibold leading-tight">Add cover</span>
-                  <span className="mt-1 block text-[0.56rem] leading-snug text-ink-2">The first thing buyers see</span>
+                  <span className="block text-[0.82rem] font-semibold leading-tight lg:text-[1.05rem]">Add cover</span>
+                  <span className="mt-1 block text-[0.56rem] lg:text-[0.72rem] leading-snug text-ink-2 lg:text-[0.76rem]">The first thing buyers see</span>
                 </span>
               </span>
             )}
@@ -243,18 +266,50 @@ export function SellForm() {
             );
           })}
         </div>
-        <p className="mt-2 text-[0.58rem] text-ink-2">Up to 4 more photos, optional · {extras.length}/4</p>
+        <p className="mt-2 text-[0.58rem] text-ink-2 lg:mt-3 lg:text-[0.74rem]">Up to 4 more photos, optional · {extras.length}/4</p>
       </section>
 
+      {/* Desktop: live preview of the market card */}
+      <section aria-label="Preview" className="mt-8 hidden lg:block">
+        <p className="app-title mb-2.5 px-1 text-[0.8rem] font-medium text-ink-2">How buyers see it</p>
+        <div className="flex items-center gap-4 rounded-[20px] bg-surface p-3 ring-1 ring-line">
+          <span className="relative aspect-[16/10] w-[180px] shrink-0 overflow-hidden rounded-[14px] bg-raised">
+            {cover ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={cover.url} alt="" className="absolute inset-0 size-full object-cover" />
+            ) : (
+              <span className="absolute inset-0 grid place-items-center text-ink-2">
+                <Camera size={22} aria-hidden="true" />
+              </span>
+            )}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="rounded-full bg-raised px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-ink-2">
+              {category || (kind === "product" ? "Product" : "Service")}
+            </span>
+            <span className={`mt-2 block truncate text-[0.95rem] font-semibold ${title ? "text-ink" : "text-ink-2/60"}`}>
+              {title || (kind === "product" ? "Your product name" : "Your service name")}
+            </span>
+            <span className="mt-1 block truncate text-[0.74rem] text-ink-2">{kind === "product" ? format : `${delivery} delivery`} · Ada Okonkwo</span>
+            <span className="mt-2 flex items-baseline gap-2">
+              <span className="text-[1rem] font-bold tabular text-ink">{naira(amount)}</span>
+              {onSale && Number(compareAt) > amount ? <span className="text-[0.76rem] text-ink-2 line-through tabular">{naira(Number(compareAt))}</span> : null}
+            </span>
+          </span>
+        </div>
+      </section>
+      </div>
+
+      <div>
       {/* Name + description, written like a document */}
-      <section aria-label="Name and description" className="mx-[22px] mt-6 border-b border-line pb-4">
+      <section aria-label="Name and description" className="mx-[22px] mt-6 border-b border-line pb-4 lg:mx-0 lg:mt-0 lg:rounded-[20px] lg:border-b-0 lg:bg-surface lg:px-6 lg:pb-4 lg:pt-5 lg:ring-1 lg:ring-line">
         <input
           value={title}
           maxLength={80}
           onChange={(e) => setTitle(e.target.value)}
           aria-label="Name"
           placeholder={kind === "product" ? "Name your product" : "Name your service"}
-          className="app-title w-full bg-transparent text-[1.25rem] font-semibold tracking-[-0.02em] text-ink outline-none placeholder:text-ink-2/45 doc-input"
+          className="app-title w-full bg-transparent text-[1.25rem] font-semibold lg:text-[1.7rem] tracking-[-0.02em] text-ink outline-none placeholder:text-ink-2/45 doc-input"
         />
         <textarea
           value={description}
@@ -263,9 +318,9 @@ export function SellForm() {
           onChange={(e) => setDescription(e.target.value)}
           aria-label="Description"
           placeholder="Describe it. Who is it for, and what will they get out of it?"
-          className="mt-2 w-full resize-none bg-transparent text-[0.76rem] leading-relaxed text-ink outline-none placeholder:text-ink-2/60 doc-input"
+          className="mt-2 w-full resize-none bg-transparent text-[0.76rem] leading-relaxed lg:text-[0.92rem] text-ink outline-none placeholder:text-ink-2/60 doc-input"
         />
-        <p className="text-right text-[0.54rem] tabular text-ink-2">
+        <p className="text-right text-[0.54rem] tabular text-ink-2 lg:text-[0.7rem]">
           {title.length}/80 · {description.length}/1000
         </p>
       </section>
@@ -294,24 +349,24 @@ export function SellForm() {
               inputMode="numeric"
               aria-label={onSale ? "Sale price" : "Price"}
               placeholder="0"
-              className="w-full min-w-0 bg-transparent font-display text-[2rem] font-extrabold leading-none tracking-[-0.03em] text-ink outline-none tabular [font-stretch:115%] placeholder:text-ink-2/35"
+              className="w-full min-w-0 bg-transparent font-display text-[2rem] font-extrabold lg:text-[2.6rem] leading-none tracking-[-0.03em] text-ink outline-none tabular [font-stretch:115%] placeholder:text-ink-2/35"
             />
           </label>
-          <p className="mt-2 text-[0.6rem] text-ink-2">
+          <p className="mt-2 text-[0.6rem] text-ink-2 lg:text-[0.8rem]">
             Buyer pays <span className="font-semibold text-ink">{naira(total)}</span> · you receive{" "}
             <span className="font-semibold text-deep">{naira(amount)}</span>
           </p>
         </div>
         <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-3">
           <span>
-            <span className="block text-[0.72rem] font-medium text-ink">On sale</span>
-            <span className="block text-[0.56rem] text-ink-2">Show the old price crossed out</span>
+            <span className="block text-[0.72rem] lg:text-[0.86rem] font-medium text-ink">On sale</span>
+            <span className="block text-[0.56rem] lg:text-[0.72rem] text-ink-2">Show the old price crossed out</span>
           </span>
           <Toggle on={onSale} onChange={setOnSale} label="On sale" />
         </div>
         {onSale ? (
           <label className="flex items-center justify-between gap-3 border-t border-line px-4 py-3">
-            <span className="text-[0.72rem] font-medium text-ink">Original price</span>
+            <span className="text-[0.72rem] lg:text-[0.86rem] font-medium text-ink">Original price</span>
             <span className="flex items-center gap-0.5 text-[0.78rem] font-semibold text-ink-2">
               ₦
               <input
@@ -335,8 +390,8 @@ export function SellForm() {
               <FileArrowUp size={16} aria-hidden="true" />
             </Icon>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[0.72rem] font-medium text-ink">{file || "Upload file"}</span>
-              <span className="block text-[0.56rem] text-ink-2">{file ? "Tap to replace" : "Sent to their library after payment"}</span>
+              <span className="block truncate text-[0.72rem] lg:text-[0.86rem] font-medium text-ink">{file || "Upload file"}</span>
+              <span className="block text-[0.56rem] lg:text-[0.72rem] text-ink-2">{file ? "Tap to replace" : "Sent to their library after payment"}</span>
             </span>
             <CaretRight size={13} className="text-ink-2" aria-hidden="true" />
           </button>
@@ -351,7 +406,7 @@ export function SellForm() {
               inputMode="url"
               aria-label="Or paste a link"
               placeholder="Or paste a link: Drive, Notion, Canva"
-              className="min-w-0 flex-1 bg-transparent text-[0.72rem] text-ink outline-none placeholder:text-ink-2/70"
+              className="min-w-0 flex-1 bg-transparent text-[0.72rem] lg:text-[0.86rem] text-ink outline-none placeholder:text-ink-2/70"
             />
           </label>
         </Group>
@@ -360,7 +415,7 @@ export function SellForm() {
       {/* Included */}
       <Group label="What's included" note="Short points buyers can scan">
         {includes.map((x, i) => (
-          <div key={`${x}-${i}`} className="flex items-center gap-3 border-b border-line px-4 py-2.5 text-[0.72rem] text-ink">
+          <div key={`${x}-${i}`} className="flex items-center gap-3 border-b border-line px-4 py-2.5 text-[0.72rem] lg:text-[0.86rem] text-ink">
             <span className="size-1.5 shrink-0 rounded-full bg-deep" />
             <span className="min-w-0 flex-1">{x}</span>
             <button type="button" aria-label={`Remove ${x}`} onClick={() => setIncludes((l) => l.filter((_, j) => j !== i))} className="text-ink-2">
@@ -375,7 +430,7 @@ export function SellForm() {
             onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addInclude())}
             aria-label="Add a point"
             placeholder={kind === "product" ? "e.g. 12 video lessons" : "e.g. 3 logo concepts"}
-            className="h-9 min-w-0 flex-1 bg-transparent text-[0.72rem] text-ink outline-none placeholder:text-ink-2/70"
+            className="h-9 min-w-0 flex-1 bg-transparent text-[0.72rem] lg:text-[0.86rem] text-ink outline-none placeholder:text-ink-2/70"
           />
           <button type="button" onClick={addInclude} disabled={!include.trim()} aria-label="Add point" className="grid size-8 place-items-center rounded-full bg-deep text-white transition-opacity disabled:opacity-30">
             <Plus size={14} weight="bold" aria-hidden="true" />
@@ -383,14 +438,16 @@ export function SellForm() {
         </div>
       </Group>
 
-      <p className="mx-[22px] mt-5 flex items-start gap-2 text-[0.58rem] leading-relaxed text-ink-2">
+      <p className="mx-[22px] mt-5 flex items-start gap-2 text-[0.58rem] leading-relaxed text-ink-2 lg:mx-0 lg:mt-6 lg:text-[0.78rem]">
         <ShieldCheck size={14} weight="fill" className="mt-px shrink-0 text-deep" aria-hidden="true" />
         Protected sale: the buyer&apos;s money is held until {kind === "product" ? "the file is delivered" : "you deliver the work"}, then paid into your
         Plugsy wallet. Buyers pay a 3% fee on top of your price.
       </p>
+      </div>
+      </div>
 
       {/* Actions */}
-      <div className="tabbar fixed inset-x-0 bottom-0 z-50 px-[22px] pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
+      <div className="tabbar fixed inset-x-0 bottom-0 z-50 px-[22px] pb-[max(12px,env(safe-area-inset-bottom))] pt-3 lg:hidden">
         <div className="mx-auto flex max-w-[516px] gap-2.5">
           <button type="button" onClick={saveDraft} className="h-12 rounded-full bg-surface px-5 text-[0.74rem] font-semibold text-ink ring-1 ring-line active:scale-[0.98]">
             Save draft
@@ -450,7 +507,7 @@ function Ring({ value, max }: { value: number; max: number }) {
           className="stroke-deep transition-[stroke-dashoffset] duration-500"
         />
       </svg>
-      <span className="text-[0.56rem] font-bold tabular text-ink">
+      <span className="text-[0.56rem] lg:text-[0.72rem] font-bold tabular text-ink">
         {value}/{max}
       </span>
     </span>
@@ -459,12 +516,12 @@ function Ring({ value, max }: { value: number; max: number }) {
 
 function Group({ label, note, children }: { label: string; note?: string; children: React.ReactNode }) {
   return (
-    <section aria-label={label} className="mx-[22px] mt-6">
+    <section aria-label={label} className="mx-[22px] mt-6 lg:mx-0">
       <div className="mb-2 flex items-baseline justify-between px-1">
-        <h2 className="app-title text-[0.7rem] font-semibold text-ink-2">{label}</h2>
-        {note ? <span className="text-[0.54rem] text-ink-2">{note}</span> : null}
+        <h2 className="app-title text-[0.7rem] font-semibold text-ink-2 lg:text-[0.82rem]">{label}</h2>
+        {note ? <span className="text-[0.54rem] text-ink-2 lg:text-[0.72rem] lg:text-[0.86rem]">{note}</span> : null}
       </div>
-      <div className="overflow-hidden rounded-[18px] bg-surface ring-1 ring-line">{children}</div>
+      <div className="overflow-hidden rounded-[18px] bg-surface ring-1 ring-line lg:rounded-[20px]">{children}</div>
     </section>
   );
 }
@@ -472,9 +529,9 @@ function Group({ label, note, children }: { label: string; note?: string; childr
 /** A settings row that opens the phone's own picker. */
 function PickRow({ label, value, muted, options, onPick }: { label: string; value: string; muted?: boolean; options: readonly string[]; onPick: (v: string) => void }) {
   return (
-    <label className="relative flex items-center justify-between gap-3 border-b border-line px-4 py-3.5 last:border-b-0">
-      <span className="text-[0.72rem] font-medium text-ink">{label}</span>
-      <span className={`flex items-center gap-1 text-[0.7rem] ${muted ? "text-deep" : "text-ink-2"}`}>
+    <label className="relative flex items-center justify-between gap-3 border-b border-line px-4 py-3.5 last:border-b-0 lg:px-5 lg:py-4">
+      <span className="text-[0.72rem] lg:text-[0.86rem] font-medium text-ink">{label}</span>
+      <span className={`flex items-center gap-1 text-[0.7rem] lg:text-[0.84rem] ${muted ? "text-deep" : "text-ink-2"}`}>
         {value}
         <CaretRight size={12} aria-hidden="true" />
       </span>

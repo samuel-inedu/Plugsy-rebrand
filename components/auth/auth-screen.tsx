@@ -3,9 +3,9 @@
 import { AppleLogo, ArrowLeft, ArrowRight, CheckCircle, EnvelopeSimple, Eye, EyeSlash, WarningCircle } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { LIVE } from "@/lib/api";
-import { photoSrc } from "@/lib/photos";
+import { type PhotoKey, photoSrc } from "@/lib/photos";
 import { Logo } from "../logo";
 import { LogoMark } from "../logo-mark";
 import { ThemeToggle } from "../theme-toggle";
@@ -17,6 +17,49 @@ const SLIDES = [
   { title: "Show the work that gets you hired.", body: "One portfolio link for every client." },
   { title: "Get paid straight to your wallet.", body: "Sales and referral earnings in naira." },
 ];
+
+// Creators at work: a different one each hour
+const AUTH_PHOTOS: { key: PhotoKey; pos: string }[] = [
+  { key: "authDesk", pos: "50% 30%" },
+  { key: "authLaptop", pos: "50% 25%" },
+  { key: "authFilming", pos: "60% 35%" },
+  { key: "authPhone", pos: "50% 30%" },
+  { key: "authCelebrate", pos: "50% 25%" },
+];
+const HOUR = 3_600_000;
+
+/** Photo for the current hour. Picked after load so every visitor gets the right one, then fades in. */
+function AuthPhoto({ sizes }: { sizes: string }) {
+  const [i, setI] = useState<number | null>(null);
+  useEffect(() => {
+    const pick = () => setI(Math.floor(Date.now() / HOUR) % AUTH_PHOTOS.length);
+    pick();
+    // Switch on the hour if the page stays open
+    let t = window.setTimeout(function tick() {
+      pick();
+      t = window.setTimeout(tick, HOUR);
+    }, HOUR - (Date.now() % HOUR));
+    return () => window.clearTimeout(t);
+  }, []);
+  if (i === null) return null;
+  const p = AUTH_PHOTOS[i];
+  return (
+    <Image
+      key={p.key}
+      src={photoSrc(p.key)}
+      alt=""
+      fill
+      priority
+      sizes={sizes}
+      className="-z-10 object-cover opacity-0 [&.is-in]:animate-[auth-photo_0.8s_ease_both]"
+      onLoad={(e) => e.currentTarget.classList.add("is-in")}
+      style={{ objectPosition: p.pos }}
+    />
+  );
+}
+
+/** Dark at the bottom, clear at the top, so the words always read. */
+const AUTH_FADE = "absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(5,7,16,.95)_0%,rgba(5,7,16,.78)_22%,rgba(5,7,16,.35)_48%,rgba(5,7,16,0)_72%)]";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -35,9 +78,9 @@ function GoogleMark() {
 function PhotoPanel({ slide, setSlide, className = "", compact = false }: { slide: number; setSlide: (n: number) => void; className?: string; compact?: boolean }) {
   return (
     <div className={`relative isolate overflow-hidden bg-[#0b0c10] text-white ${className}`}>
-      <Image src={photoSrc("phoneSmile")} alt="" fill priority sizes="(min-width: 1024px) 560px, 100vw" className="-z-10 object-cover object-[50%_35%]" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,10,20,.55)_0%,rgba(8,10,20,0)_30%,rgba(8,10,20,.15)_55%,rgba(8,12,32,.9)_100%)]" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(80%_50%_at_50%_110%,rgba(58,107,255,.45),transparent_70%)]" />
+      <AuthPhoto sizes="(min-width: 1024px) 560px, 100vw" />
+      <div className={AUTH_FADE} />
+      <div className="absolute inset-x-0 top-0 -z-10 h-28 bg-[linear-gradient(180deg,rgba(5,7,16,.35),transparent)]" />
       <div className={`flex h-full flex-col ${compact ? "p-4" : "p-7"}`}>
         <div className="flex items-center justify-between">
           <Link href="/" aria-label="Plugsy home" className={`text-white ${compact ? "text-[0.8rem]" : "text-[0.95rem]"}`}>
@@ -238,8 +281,9 @@ function MobileAuth({ mode }: { mode: Mode }) {
   return (
     <div className="flex min-h-svh flex-col bg-[#0b0c10] lg:hidden">
       <div className={`relative isolate flex flex-col overflow-hidden text-white ${step === "choose" ? "min-h-[320px] flex-1" : "h-[190px] shrink-0"}`}>
-        <Image src={photoSrc("phoneSmile")} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[50%_28%]" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.5)_0%,rgba(0,0,0,0)_32%,rgba(0,0,0,.15)_60%,rgba(0,0,0,.7)_100%)]" />
+        <AuthPhoto sizes="100vw" />
+        <div className={AUTH_FADE} />
+        <div className="absolute inset-x-0 top-0 -z-10 h-24 bg-[linear-gradient(180deg,rgba(5,7,16,.35),transparent)]" />
         <div className="flex flex-1 flex-col px-5 pb-9 pt-[max(16px,env(safe-area-inset-top))]">
           <div className="flex items-center justify-between">
             <Link href="/" aria-label="Plugsy home" className="grid size-9 place-items-center">

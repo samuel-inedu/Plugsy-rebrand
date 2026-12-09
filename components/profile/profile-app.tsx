@@ -71,13 +71,13 @@ export function ProfileApp() {
   const themeLabel = THEMES.find(([k]) => k === theme)?.[1] ?? "System";
 
   return (
-    <div className="mx-auto max-w-[560px] pb-28 pt-[max(14px,env(safe-area-inset-top))] lg:pb-24 lg:pt-32">
-      <h1 className="py-2.5 text-center text-[0.86rem] font-medium text-ink app-title">Profile</h1>
+    <div className="mx-auto max-w-[560px] pb-28 pt-[max(14px,env(safe-area-inset-top))] lg:grid lg:max-w-none lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-x-10 lg:pb-16 lg:pt-8">
+      <h1 className="py-2.5 text-center text-[0.86rem] font-medium text-ink app-title lg:col-span-2 lg:mb-6 lg:py-0 lg:text-left lg:text-[1.6rem] lg:tracking-[-0.025em]">Profile</h1>
 
       {/* Account card */}
-      <section aria-label="Your account" className="rise mx-[18px] mt-3 rounded-[20px] bg-surface ring-1 ring-line">
-        <button type="button" onClick={() => setEditing(true)} className="flex w-full items-center gap-4 p-4 text-left">
-          <span className="relative size-[62px] shrink-0 overflow-hidden rounded-full bg-raised">
+      <section aria-label="Your account" className="rise mx-[18px] mt-3 rounded-[20px] bg-surface ring-1 ring-line lg:col-start-1 lg:row-start-2 lg:mx-0 lg:mt-0 lg:rounded-[24px]">
+        <button type="button" onClick={() => setEditing(true)} className="flex w-full items-center gap-4 p-4 text-left lg:flex-col lg:px-6 lg:pb-6 lg:pt-8 lg:text-center">
+          <span className="relative size-[62px] shrink-0 lg:size-[112px] overflow-hidden rounded-full bg-raised">
             {me.photo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={me.photo} alt="" className="size-full object-cover" />
@@ -86,9 +86,10 @@ export function ProfileApp() {
             )}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[0.92rem] font-medium text-ink">{me.name}</span>
-            <span className="mt-0.5 block truncate text-[0.66rem] text-ink-2">@{me.handle}</span>
-            {me.bio ? <span className="mt-1 line-clamp-1 block text-[0.64rem] text-ink-2">{me.bio}</span> : null}
+            <span className="block truncate text-[0.92rem] font-medium text-ink lg:text-[1.3rem] lg:tracking-[-0.02em]">{me.name}</span>
+            <span className="mt-0.5 block truncate text-[0.66rem] text-ink-2 lg:mt-1 lg:text-[0.86rem]">@{me.handle}</span>
+            {me.bio ? <span className="mt-1 line-clamp-1 block text-[0.64rem] text-ink-2 lg:mt-3 lg:line-clamp-3 lg:text-[0.84rem] lg:leading-relaxed">{me.bio}</span> : null}
+            <span className="mt-5 hidden h-10 items-center justify-center rounded-full bg-raised px-5 text-[0.82rem] text-ink ring-1 ring-line lg:inline-flex">Edit profile</span>
           </span>
         </button>
         <dl className="grid grid-cols-3 border-t border-line">
@@ -97,14 +98,16 @@ export function ProfileApp() {
             ["Listings", "3"],
             ["Followers", "248"],
           ].map(([k, v], i) => (
-            <div key={k} className={`px-2 py-3 text-center ${i ? "border-l border-line" : ""}`}>
-              <dd className="text-[0.84rem] font-medium text-ink tabular">{v}</dd>
-              <dt className="mt-0.5 text-[0.56rem] text-ink-2">{k}</dt>
+            <div key={k} className={`px-2 py-3 text-center lg:py-4 ${i ? "border-l border-line" : ""}`}>
+              <dd className="text-[0.84rem] font-medium text-ink tabular lg:text-[1.1rem]">{v}</dd>
+              <dt className="mt-0.5 text-[0.56rem] text-ink-2 lg:text-[0.74rem]">{k}</dt>
             </div>
           ))}
         </dl>
       </section>
 
+      {/* Desktop: settings sit in two columns beside the profile card */}
+      <div className="lg:col-start-2 lg:row-span-3 lg:row-start-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-6 lg:gap-y-8">
       <Group label="Account" d={1}>
         <Row icon={UserCircle} label="Manage profile" onClick={() => setEditing(true)} />
         <Row icon={Wallet} label="Wallet & payouts" href="/marketplace" />
@@ -135,15 +138,16 @@ export function ProfileApp() {
         <Row icon={FileText} label="Terms of use" href={LIVE.terms} external />
         <Row icon={ShieldCheck} label="Privacy policy" href={LIVE.privacy} external />
       </Group>
+      </div>
 
       <Link
         href="/signin"
-        className="mx-[18px] mt-6 flex h-12 items-center justify-center gap-2 rounded-[16px] bg-surface text-[0.76rem] text-[#d33] ring-1 ring-line dark:text-[#ff6b6b]"
+        className="mx-[18px] mt-6 flex h-12 items-center justify-center gap-2 rounded-[16px] bg-surface text-[0.76rem] text-[#d33] lg:col-start-1 lg:row-start-3 lg:mx-0 lg:mt-4 lg:text-[0.86rem] ring-1 ring-line dark:text-[#ff6b6b]"
       >
         <SignOut size={17} aria-hidden="true" />
         Log out
       </Link>
-      <p className="mt-4 text-center text-[0.56rem] text-ink-2">Plugsy · Preview build</p>
+      <p className="mt-4 text-center text-[0.56rem] text-ink-2 lg:col-start-1 lg:row-start-4 lg:self-start lg:text-[0.72rem]">Plugsy · Preview build</p>
 
       {editing ? <EditSheet me={me} onSave={(m) => (save(m), setEditing(false))} onClose={() => setEditing(false)} /> : null}
     </div>
@@ -152,21 +156,21 @@ export function ProfileApp() {
 
 function Group({ label, d, children }: { label: string; d: number; children: React.ReactNode }) {
   return (
-    <section aria-label={label} className="rise mx-[18px] mt-6" style={{ "--d": d } as React.CSSProperties}>
-      <h2 className="app-title mb-2 px-1 text-[0.68rem] font-normal text-ink-2">{label}</h2>
+    <section aria-label={label} className="rise mx-[18px] mt-6 lg:mx-0 lg:mt-0" style={{ "--d": d } as React.CSSProperties}>
+      <h2 className="app-title mb-2 px-1 text-[0.68rem] font-normal text-ink-2 lg:mb-2.5 lg:text-[0.82rem]">{label}</h2>
       <ul className="overflow-hidden rounded-[18px] bg-surface ring-1 ring-line">{children}</ul>
     </section>
   );
 }
 
-const rowClass = "flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors active:bg-raised";
+const rowClass = "flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors active:bg-raised lg:gap-3.5 lg:px-5 lg:py-4 lg:hover:bg-raised";
 
 function RowInner({ icon: I, label, value, end, external }: { icon: Icon; label: string; value?: string; end?: React.ReactNode; external?: boolean }) {
   return (
     <>
       <I size={19} className="shrink-0 text-ink" aria-hidden="true" />
-      <span className="min-w-0 flex-1 truncate text-[0.76rem] text-ink">{label}</span>
-      {value ? <span className="text-[0.66rem] text-ink-2">{value}</span> : null}
+      <span className="min-w-0 flex-1 truncate text-[0.76rem] text-ink lg:text-[0.88rem]">{label}</span>
+      {value ? <span className="text-[0.66rem] text-ink-2 lg:text-[0.8rem]">{value}</span> : null}
       {end ?? (external ? <ArrowUpRight size={13} className="shrink-0 text-ink-2" aria-hidden="true" /> : <ArrowRight size={13} className="shrink-0 text-ink-2" aria-hidden="true" />)}
     </>
   );

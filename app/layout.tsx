@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Footer } from "@/components/footer";
 import { TabBar } from "@/components/app/tab-bar";
 import { HideOnAuth } from "@/components/hide-on-auth";
-import { Nav } from "@/components/nav";
+import { AppShell } from "@/components/app/app-shell";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -38,15 +37,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-NG" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
+        {/* Decide before first paint whether the opening screen plays */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!sessionStorage.getItem("plugsy-opened")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-intro","")}catch(e){}`,
+          }}
+        />
       </head>
       <body>
         <Providers>
-          <Nav />
-          <main id="main">{children}</main>
+          <AppShell>{children}</AppShell>
           <HideOnAuth>
-            <div className="hidden lg:block">
-              <Footer />
-            </div>
             <TabBar />
           </HideOnAuth>
         </Providers>

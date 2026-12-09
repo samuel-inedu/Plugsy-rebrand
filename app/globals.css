@@ -859,3 +859,57 @@ p {
     animation-duration: 5s !important;
   }
 }
+
+/* ── Opening screen ── */
+.intro { display: none; }
+[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.intro-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+.intro-tiles > span {
+  background: #1f3fd0;
+  box-shadow: 0 0 0 1px #1f3fd0;
+  animation: intro-tile 0.7s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation-delay: calc(1.75s + var(--t) * 70ms);
+}
+@keyframes intro-tile {
+  to { transform: scale(0) rotate(12deg); opacity: 0; border-radius: 30%; box-shadow: none; }
+}
+.intro-logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: #fff;
+  animation: intro-out 0.45s cubic-bezier(0.7, 0, 0.3, 1) 1.55s forwards;
+}
+.intro-mask { display: block; overflow: hidden; padding: 4px; }
+.intro-mark {
+  display: block;
+  height: 92px;
+  width: auto;
+  transform: translateY(110%);
+  animation: intro-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+.intro-word {
+  display: block;
+  height: 30px;
+  width: auto;
+  transform: translateY(120%);
+  animation: intro-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+@keyframes intro-up { to { transform: translateY(0); } }
+@keyframes intro-out { to { opacity: 0; transform: translateY(-14px) scale(0.96); } }
+
+/* Sign-in photo fades in once it has loaded */
+@keyframes auth-photo { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }

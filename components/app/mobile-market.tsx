@@ -90,7 +90,7 @@ export function MobileMarket({ products }: { products: Product[] }) {
   ];
 
   return (
-    <div className="pb-28 pt-[max(18px,env(safe-area-inset-top))]">
+    <div className="pb-28 pt-[max(18px,env(safe-area-inset-top))] lg:pb-10 lg:pt-6">
       {/* Header */}
       <header className="rise flex items-center justify-between gap-3 px-[22px]">
         <div className="flex min-w-0 items-center gap-3">
@@ -277,7 +277,7 @@ export function MobileMarket({ products }: { products: Product[] }) {
         </div>
 
         {shown.length ? (
-          <ul key={layout} className={`mt-4 grid px-[22px] ${layout === "two" ? "grid-cols-2 gap-x-3 gap-y-5" : "grid-cols-1 gap-4"}`}>
+          <ul key={layout} className={`mt-4 grid px-[22px] ${layout === "two" ? "grid-cols-2 gap-x-3 gap-y-5 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-8" : "grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5"}`}>
             {shown.map((p, i) => (
               <li key={p.id} className="rise" style={delay(Math.min(i, 6) * 50)}>
                 {layout === "two" ? <TileCard product={p} /> : <WideCard product={p} />}
