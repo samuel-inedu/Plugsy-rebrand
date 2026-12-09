@@ -10,6 +10,9 @@
   --font-wide: "Archivo", "Montserrat", "Montserrat Fallback";
   --font-poppins: "Poppins", "Poppins Fallback";
   --bg: #f7f8fb;
+  --deep: #1f3fd0;
+  --pop: #d2ff3c;
+  --pop-ink: #6b8f00;
   --surface: #ffffff;
   --raised: #eef4ff;
   --ink: #060d2b;
@@ -45,6 +48,9 @@
 /* Dark: pure black, white text, a touch of blue. Layers are near-black, never grey-blue. */
 [data-theme="dark"] {
   --bg: #000000;
+  --deep: #3557ff;
+  --pop: #d2ff3c;
+  --pop-ink: #d2ff3c;
   --surface: #0b0b0c;
   --raised: #151517;
   --ink: #ffffff;
@@ -77,6 +83,10 @@
 }
 
 @theme inline {
+  --color-deep: var(--deep);
+  --color-pop: var(--pop);
+  --color-pop-ink: var(--pop-ink);
+  --color-ink-fixed: #0b0d12;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
@@ -128,8 +138,10 @@
 }
 
 /* ---------- Base ---------- */
-html,
-body {
+/* Clip sideways overflow on the content, not on <html>/<body>: clipping both breaks
+   touch scrolling and fixed bars in iPhone browsers. */
+main,
+footer {
   overflow-x: clip;
 }
 
@@ -159,13 +171,13 @@ h4,
   font-stretch: 125%;
   letter-spacing: -0.02em;
   line-height: 1.08;
-  text-wrap: balance;
+  text-wrap-style: balance;
   overflow-wrap: break-word;
   min-width: 0;
 }
 
 p {
-  text-wrap: pretty;
+  text-wrap-style: pretty;
 }
 
 ::selection {
@@ -472,6 +484,10 @@ p {
     --glow: rgba(44, 91, 224, 0.16);
     --line: rgba(15, 23, 42, 0.07);
   }
+  [data-theme="dark"] {
+    --surface: #141416;
+    --raised: #1d1d20;
+  }
   :root {
     --radius-card: 14px;
     --radius-panel: 16px;
@@ -479,9 +495,164 @@ p {
   }
 }
 
-/* The tab bar's centre action: a glowing button (blue in light, glass in dark) */
-.glass-cta {
-  box-shadow: 0 0 0 5px var(--bg), 0 10px 28px -6px var(--glow), 0 0 40px -4px var(--glow);
+/* App screen titles: plain Poppins, not the wide display face */
+.app-title {
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Phone home ---------- */
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Feature banners: deep fills, white type, one bright call to action */
+.feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.feature-blue {
+  color: #fff;
+  background:
+    radial-gradient(80% 120% at 100% 100%, rgba(120, 160, 255, 0.45), transparent 60%),
+    linear-gradient(145deg, #2448e0, #15309f);
+}
+.feature-ink {
+  color: #fff;
+  background:
+    radial-gradient(70% 110% at 95% 100%, rgba(53, 87, 255, 0.4), transparent 60%),
+    #0b0d12;
+}
+.feature-paper {
+  color: #0b0d12;
+  background:
+    radial-gradient(70% 110% at 100% 100%, rgba(31, 63, 208, 0.14), transparent 60%),
+    #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+[data-theme="dark"] .feature-paper {
+  color: #fff;
+  background:
+    radial-gradient(70% 110% at 100% 100%, rgba(53, 87, 255, 0.3), transparent 60%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 60%), #0f0f11;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .feature-ink { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.feature-muted { opacity: 0.55; }
+.feature-desc { opacity: 0.72; }
+.feature-cta { background: #ffffff; color: #0b0d12; }
+.feature-paper .feature-cta { background: #0b0d12; color: #fff; box-shadow: none; }
+[data-theme="dark"] .feature-paper .feature-cta { background: #ffffff; color: #0b0d12; }
+
+/* Banner object: slides in when its banner arrives, then drifts */
+.feature-art {
+  opacity: 0;
+  transform: translate(22px, 14px) scale(0.9);
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.feature-art.is-on { opacity: 1; transform: none; }
+.feature-art.is-on > img { animation: float-y 5s var(--ease-in-out) infinite; }
+
+.dot-fill { width: 0; animation-name: dot-fill; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes dot-fill { to { width: 100%; } }
+
+/* Logo tile: white with a black mark in light, black with a white mark in dark */
+.logo-tile { background: #ffffff; color: #0b0d12; box-shadow: inset 0 0 0 1px var(--line); }
+[data-theme="dark"] .logo-tile { background: #000000; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+
+/* Shortcut tray: white with soft grey tiles in light, black glass in dark */
+.tray { background: #ffffff; box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px -24px rgba(6, 13, 43, 0.35); }
+.tray-tile { background: #f1f3f7; color: #0b0d12; box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(6, 13, 43, 0.08); }
+.tray-label { color: #5b6170; }
+[data-theme="dark"] .tray { background: #111113; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+[data-theme="dark"] .tray-tile { background: rgba(255, 255, 255, 0.09); color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .tray-label { color: rgba(255, 255, 255, 0.7); }
+
+/* Referral pass: punched notches at the tear line, dashed perforation, lime stub */
+.ticket {
+  --cut: 78px;
+  -webkit-mask:
+    radial-gradient(circle 11px at calc(100% - var(--cut)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at calc(100% - var(--cut)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 11px at calc(100% - var(--cut)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at calc(100% - var(--cut)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+/* Shadow lives on a wrapper: a mask would clip it into square corners */
+.ticket-shadow { filter: drop-shadow(0 14px 20px rgba(21, 48, 159, 0.26)); }
+.ticket-main {
+  background:
+    repeating-radial-gradient(circle at 110% -20%, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 9px),
+    radial-gradient(90% 140% at 0% 0%, rgba(120, 160, 255, 0.35), transparent 60%),
+    linear-gradient(140deg, #2448e0, #15309f);
+}
+.ticket-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.2) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: sheen 6s ease-in-out 1.2s infinite;
+}
+@keyframes sheen {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+.ticket-perf::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: -1px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.55);
+  z-index: 2;
+}
+.ticket-stub { background: #ffffff; color: #0b0d12; }
+[data-theme="dark"] .ticket-shadow { filter: drop-shadow(0 14px 24px rgba(53, 87, 255, 0.25)); }
+
+/* Bottom bar */
+.tabbar {
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 -1px 0 var(--line), 0 -12px 30px -18px rgba(6, 13, 43, 0.18);
+}
+[data-theme="dark"] .tabbar {
+  background: rgba(10, 10, 11, 0.9);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Discount on a product photo: a small frosted-glass chip instead of a loud sale pill */
+.discount-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 /* In dark mode, solid-blue fills become glass too */

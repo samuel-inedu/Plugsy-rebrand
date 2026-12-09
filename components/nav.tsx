@@ -3,6 +3,7 @@
 import { CaretRight, House, Lifebuoy, Lightning, List, Storefront, UserSquare, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { cleanPath } from "@/lib/path";
 import { useEffect, useRef, useState } from "react";
 import { LIVE } from "@/lib/api";
 import { Logo } from "./logo";
@@ -18,7 +19,7 @@ const LINKS = [
 const AUTH_ROUTES = ["/signin", "/signup"];
 
 export function Nav() {
-  const pathname = usePathname();
+  const pathname = cleanPath(usePathname());
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);

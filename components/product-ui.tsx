@@ -78,10 +78,15 @@ export function ProductCard({ product, priority = false }: { product: Product; p
       className="lift group card flex flex-col overflow-hidden"
       data-priority={priority || undefined}
     >
-      <div className="photo-zoom aspect-[4/3] rounded-t-[19px]">
+      <div className="photo-zoom relative aspect-[4/3] rounded-t-[19px]">
         <div className="h-full">
           <ProductCover product={product} priority={priority} />
         </div>
+        {product.compareAt ? (
+          <span className="discount-chip absolute right-3 top-3 z-10">
+            Save {Math.round((1 - product.price / product.compareAt) * 100)}%
+          </span>
+        ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">
@@ -93,13 +98,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <Price product={product} className="text-[1.15rem]" />
-          {product.compareAt ? (
-            <span className="rounded-full bg-sale-soft px-2.5 py-1 text-xs font-medium text-sale">
-              {Math.round((1 - product.price / product.compareAt) * 100)}% off
-            </span>
-          ) : (
-            <span className="text-sm text-ink-2">{product.category}</span>
-          )}
+          <span className="text-sm text-ink-2">{product.category}</span>
         </div>
       </div>
     </Link>
