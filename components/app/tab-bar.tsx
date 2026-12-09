@@ -11,7 +11,7 @@ const TABS = [
   { href: "/marketplace", label: "Market", icon: Storefront, match: (p: string) => p === "/marketplace" },
   // Chat: messages, updates and customer support
   { href: "/chat", label: "Chat", icon: ChatCircleDots, match: (p: string) => p === "/chat" },
-  { href: "/signin", label: "Profile", icon: User, match: () => false },
+  { href: "/profile", label: "Profile", icon: User, match: (p: string) => p === "/profile" },
 ];
 
 /** Phones and tablets: a quiet bottom bar. Outline icons; the current tab fills in deep blue. */
